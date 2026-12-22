@@ -1,0 +1,21 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: velocity-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: velocity_orders
+      MYSQL_USER: velocity
+      MYSQL_PASSWORD: velocity_dev_password
+      MYSQL_ROOT_PASSWORD: root_dev_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - velocity_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot_dev_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  velocity_mysql_data:
